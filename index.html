@@ -16,6 +16,7 @@
     --text:#f8fafc;
     --muted:#94a3b8;
     --border:#334155;
+    --warning:#f59e0b;
 }
 
 *{
@@ -122,6 +123,18 @@ button{
     background:linear-gradient(135deg,#ef4444,#b91c1c);
 }
 
+.btn-blue{
+    background:linear-gradient(135deg,#3b82f6,#1d4ed8);
+}
+
+.btn-yellow{
+    background:linear-gradient(135deg,#f59e0b,#d97706);
+}
+
+.btn-purple{
+    background:linear-gradient(135deg,#8b5cf6,#7c3aed);
+}
+
 .table-wrap{
     overflow:auto;
     border-radius:22px;
@@ -131,7 +144,7 @@ button{
 
 table{
     width:100%;
-    min-width:1100px;
+    min-width:1200px;
     border-collapse:collapse;
 }
 
@@ -148,6 +161,13 @@ th{
     color:#cbd5e1;
     font-size:.9rem;
     border-bottom:1px solid var(--border);
+    cursor:pointer;
+    user-select:none;
+    transition:.2s;
+}
+
+th:hover{
+    color:#22c55e;
 }
 
 td{
@@ -190,7 +210,6 @@ input:focus, select:focus{
 
 .total-cell{
     font-weight:700;
-    color:#22c55e;
     font-size:1rem;
 }
 
@@ -248,6 +267,10 @@ input:focus, select:focus{
     color:#ef4444;
 }
 
+.yellow{
+    color:#f59e0b;
+}
+
 .footer{
     text-align:center;
     margin-top:18px;
@@ -257,26 +280,26 @@ input:focus, select:focus{
 }
 
 @media(max-width:768px){
-
     body{
         padding:10px;
     }
-
     .header{
         padding:15px;
     }
-
     .title h1{
         font-size:1.1rem;
     }
-
     .btn{
         flex:1;
         text-align:center;
+        font-size:.85rem;
+        padding:10px 12px;
     }
-    
     .card .big{
         font-size:1.3rem;
+    }
+    table{
+        min-width:800px;
     }
 }
 
@@ -302,7 +325,12 @@ tr.vencida{
 tr.proxima{
     background:rgba(250,204,21,.18);
 }
-
+tr.paga{
+    background:rgba(34,197,94,.15);
+}
+tr.categoria-destaque{
+    border-left:4px solid #8b5cf6;
+}
 
 .btn-pago{
     background:#475569;
@@ -311,14 +339,174 @@ tr.proxima{
     border-radius:10px;
     padding:10px;
     font-weight:700;
+    transition:.2s;
 }
 .btn-pago.ativo{
     background:#16a34a;
 }
-tr.paga{
-    background:rgba(34,197,94,.15);
+.btn-pago:hover{
+    transform:scale(1.05);
 }
 
+/* Modal */
+.modal-overlay{
+    display:none;
+    position:fixed;
+    top:0;
+    left:0;
+    width:100%;
+    height:100%;
+    background:rgba(0,0,0,.7);
+    backdrop-filter:blur(5px);
+    z-index:1000;
+    justify-content:center;
+    align-items:center;
+}
+.modal-overlay.ativo{
+    display:flex;
+}
+.modal{
+    background:#1e293b;
+    border:1px solid var(--border);
+    border-radius:22px;
+    padding:30px;
+    max-width:500px;
+    width:90%;
+    max-height:80vh;
+    overflow-y:auto;
+}
+.modal h2{
+    margin-bottom:20px;
+    color:#22c55e;
+}
+.modal label{
+    display:block;
+    margin:15px 0 5px;
+    color:#94a3b8;
+    font-size:.9rem;
+}
+.modal input, .modal select{
+    background:#0f172a;
+}
+.modal-actions{
+    display:flex;
+    gap:10px;
+    margin-top:20px;
+}
+.modal-actions button{
+    flex:1;
+}
+
+/* Notificação */
+.notification{
+    position:fixed;
+    bottom:20px;
+    right:20px;
+    background:#1e293b;
+    border:1px solid var(--border);
+    border-radius:14px;
+    padding:15px 20px;
+    color:white;
+    max-width:350px;
+    transform:translateX(120%);
+    transition:.4s;
+    z-index:2000;
+}
+.notification.show{
+    transform:translateX(0);
+}
+.notification.success{
+    border-left:4px solid #22c55e;
+}
+.notification.error{
+    border-left:4px solid #ef4444;
+}
+.notification.warning{
+    border-left:4px solid #f59e0b;
+}
+.notification.info{
+    border-left:4px solid #3b82f6;
+}
+
+.filtro-container{
+    display:flex;
+    gap:10px;
+    flex-wrap:wrap;
+    margin-bottom:18px;
+}
+.filtro-container input, .filtro-container select{
+    width:auto;
+    min-width:150px;
+    padding:10px 14px;
+}
+
+/* Scrollbar customizada */
+::-webkit-scrollbar{
+    width:8px;
+    height:8px;
+}
+::-webkit-scrollbar-track{
+    background:#0f172a;
+}
+::-webkit-scrollbar-thumb{
+    background:#334155;
+    border-radius:10px;
+}
+::-webkit-scrollbar-thumb:hover{
+    background:#22c55e;
+}
+
+.badge{
+    display:inline-block;
+    padding:3px 10px;
+    border-radius:20px;
+    font-size:.75rem;
+    font-weight:600;
+}
+.badge-categoria{
+    background:#8b5cf6;
+    color:white;
+}
+
+/* Grafico simplificado */
+.bar-chart{
+    display:flex;
+    gap:10px;
+    align-items:flex-end;
+    height:100px;
+    margin-top:10px;
+}
+.bar{
+    flex:1;
+    background:#22c55e;
+    border-radius:4px 4px 0 0;
+    transition:.5s;
+    position:relative;
+    min-height:2px;
+}
+.bar-label{
+    font-size:.7rem;
+    color:#94a3b8;
+    text-align:center;
+    margin-top:4px;
+}
+.bar.negative{
+    background:#ef4444;
+}
+
+.historico-item{
+    display:flex;
+    justify-content:space-between;
+    padding:8px 0;
+    border-bottom:1px solid var(--border);
+    font-size:.9rem;
+}
+.historico-data{
+    color:#94a3b8;
+}
+.historico-valor{
+    font-weight:600;
+}
 </style>
 </head>
 
@@ -337,27 +525,46 @@ tr.paga{
         <div class="date" id="dataHoje"></div>
     </div>
 
+    <!-- Filtros -->
+    <div class="filtro-container">
+        <input type="text" id="filtroBusca" placeholder="🔍 Buscar conta..." oninput="aplicarFiltros()">
+        <select id="filtroCategoria" onchange="aplicarFiltros()">
+            <option value="">Todas categorias</option>
+            <option value="pessoal">Pessoal</option>
+            <option value="empresarial">Empresarial</option>
+            <option value="investimento">Investimento</option>
+        </select>
+        <select id="filtroStatus" onchange="aplicarFiltros()">
+            <option value="">Todos os status</option>
+            <option value="pago">Pago</option>
+            <option value="pendente">Pendente</option>
+            <option value="vencido">Vencido</option>
+            <option value="proximo">Próximo</option>
+        </select>
+        <button class="btn" onclick="limparFiltros()">✕ Limpar Filtros</button>
+    </div>
+
     <div class="top-actions">
-        <button class="btn btn-green" onclick="addRow()">
-            ➕ Adicionar Linha
-        </button>
-        <button class="btn" onclick="shareData()">
-            📤 Compartilhar
-        </button>
-        <button class="btn btn-red" onclick="clearAll()">
-            🗑 Limpar Tudo
-        </button>
+        <button class="btn btn-green" onclick="addRow()">➕ Adicionar Linha</button>
+        <button class="btn btn-blue" onclick="exportarCSV()">📥 Exportar CSV</button>
+        <button class="btn btn-yellow" onclick="importarCSV()">📤 Importar CSV</button>
+        <button class="btn btn-purple" onclick="backupDados()">💾 Backup</button>
+        <button class="btn" onclick="shareData()">📤 Compartilhar</button>
+        <button class="btn" onclick="mostrarGrafico()">📊 Gráfico</button>
+        <button class="btn" onclick="mostrarHistorico()">📜 Histórico</button>
+        <button class="btn btn-red" onclick="clearAll()">🗑 Limpar Tudo</button>
     </div>
 
     <div class="table-wrap">
         <table>
             <thead>
                 <tr>
-                    <th>Conta</th>
-                    <th>Valor que Tenho</th>
-                    <th>Valor Devido</th>
-                    <th>Saldo Final</th>
-                    <th>Vencimento</th>
+                    <th onclick="ordenarPor('conta')">Conta ↕</th>
+                    <th onclick="ordenarPor('tenho')">Valor que Tenho ↕</th>
+                    <th onclick="ordenarPor('devido')">Valor Devido ↕</th>
+                    <th onclick="ordenarPor('saldo')">Saldo Final ↕</th>
+                    <th onclick="ordenarPor('vencimento')">Vencimento ↕</th>
+                    <th>Categoria</th>
                     <th>PAGO</th>
                     <th>Ação</th>
                 </tr>
@@ -369,119 +576,153 @@ tr.paga{
     <div class="summary">
         <div class="card">
             <h3>💵 Total em Contas</h3>
-            <div class="big green" id="totalTenho">
-                R$ 0,00
-            </div>
+            <div class="big green" id="totalTenho">R$ 0,00</div>
+            <div style="font-size:.8rem;color:#94a3b8;margin-top:5px;" id="qtdContas">0 contas</div>
         </div>
         <div class="card">
             <h3>📉 Total de Dívidas</h3>
-            <div class="big red" id="totalDevido">
-                R$ 0,00
-            </div>
+            <div class="big red" id="totalDevido">R$ 0,00</div>
+            <div style="font-size:.8rem;color:#94a3b8;margin-top:5px;" id="qtdDividas">0 dívidas</div>
         </div>
         <div class="card">
             <h3>📊 Saldo Geral</h3>
-            <div class="big" id="saldoFinal">
-                R$ 0,00
-            </div>
+            <div class="big" id="saldoFinal">R$ 0,00</div>
+            <div style="font-size:.8rem;color:#94a3b8;margin-top:5px;" id="mediaSaldo">Média: R$ 0,00</div>
+        </div>
+        <div class="card">
+            <h3>📈 Maior Saldo</h3>
+            <div class="big green" id="maiorSaldo">R$ 0,00</div>
+            <div style="font-size:.8rem;color:#94a3b8;margin-top:5px;" id="menorSaldo">Menor: R$ 0,00</div>
         </div>
     </div>
 
     <div class="footer">
         💾 Salva automaticamente • Dados no seu dispositivo • DN Contábil
     </div>
+</div>
 
+<!-- Modal para Backup/Restore -->
+<div class="modal-overlay" id="modalBackup">
+    <div class="modal">
+        <h2>💾 Backup de Dados</h2>
+        <label>Código de Backup</label>
+        <textarea id="backupText" rows="6" style="width:100%;background:#0f172a;border:1px solid var(--border);border-radius:12px;color:white;padding:12px;font-family:monospace;font-size:.85rem;"></textarea>
+        <div class="modal-actions">
+            <button class="btn btn-green" onclick="restaurarBackup()">🔄 Restaurar</button>
+            <button class="btn btn-red" onclick="fecharModal()">Fechar</button>
+        </div>
+    </div>
+</div>
+
+<!-- Modal para Gráfico -->
+<div class="modal-overlay" id="modalGrafico">
+    <div class="modal">
+        <h2>📊 Distribuição de Saldos</h2>
+        <div id="graficoContainer"></div>
+        <div class="modal-actions">
+            <button class="btn btn-red" onclick="fecharModal()">Fechar</button>
+        </div>
+    </div>
+</div>
+
+<!-- Modal para Histórico -->
+<div class="modal-overlay" id="modalHistorico">
+    <div class="modal">
+        <h2>📜 Histórico de Transações</h2>
+        <div id="historicoContainer"></div>
+        <div class="modal-actions">
+            <button class="btn btn-red" onclick="fecharModal()">Fechar</button>
+            <button class="btn btn-red" onclick="limparHistorico()">🗑 Limpar Histórico</button>
+        </div>
+    </div>
+</div>
+
+<!-- Modal para Importar CSV -->
+<div class="modal-overlay" id="modalImportar">
+    <div class="modal">
+        <h2>📤 Importar CSV</h2>
+        <label>Selecione o arquivo CSV</label>
+        <input type="file" id="csvFile" accept=".csv" style="width:100%;">
+        <div class="modal-actions">
+            <button class="btn btn-green" onclick="importarCSVArquivo()">📤 Importar</button>
+            <button class="btn btn-red" onclick="fecharModal()">Fechar</button>
+        </div>
+    </div>
+</div>
+
+<!-- Notificação -->
+<div class="notification" id="notification">
+    <span id="notifMsg">Mensagem</span>
 </div>
 
 <script>
 
+// ==================== CONFIGURAÇÕES ====================
 const contasPadrao = [
-    "Bradesco PJ",
-    "Bradesco Físico",
-    "Nubank PJ",
-    "Nubank Físico",
-    "Mercado Pago",
-    "PagSeguro",
-    "Itaú",
-    "Santander",
-    "Banco do Brasil",
-    "Caixa Econômica",
-    "Dinheiro Físico"
+    "Bradesco PJ", "Bradesco Físico", "Nubank PJ", "Nubank Físico",
+    "Mercado Pago", "PagSeguro", "Itaú", "Santander",
+    "Banco do Brasil", "Caixa Econômica", "Dinheiro Físico",
+    "PicPay", "99Pay", "Next", "Inter", "C6 Bank"
 ];
 
+const categorias = ["pessoal", "empresarial", "investimento"];
+
+let historico = JSON.parse(localStorage.getItem('dnHistorico')) || [];
+let ordemAtual = { campo: null, direcao: 1 };
+
+// ==================== UTILITÁRIOS ====================
 function formatMoney(value){
     return Number(value || 0).toLocaleString('pt-BR', {
-        style:'currency',
-        currency:'BRL'
+        style:'currency', currency:'BRL'
     });
 }
 
 function getDate(){
     const hoje = new Date();
-    const data = hoje.toLocaleDateString('pt-BR', {
-        day:'2-digit',
-        month:'long',
-        year:'numeric'
+    document.getElementById('dataHoje').innerHTML = "📅 " + hoje.toLocaleDateString('pt-BR', {
+        day:'2-digit', month:'long', year:'numeric'
     });
-    document.getElementById('dataHoje').innerHTML = "📅 " + data;
 }
 
+function notificar(msg, tipo='info'){
+    const el = document.getElementById('notification');
+    const msgEl = document.getElementById('notifMsg');
+    msgEl.textContent = msg;
+    el.className = 'notification show ' + tipo;
+    clearTimeout(el._timeout);
+    el._timeout = setTimeout(() => el.classList.remove('show'), 3000);
+}
+
+function fecharModal(){
+    document.querySelectorAll('.modal-overlay').forEach(m => m.classList.remove('ativo'));
+}
+
+// ==================== CRUD ====================
 function createSelect(selected=''){
-    return `
-        <input list="contasList"
-        class="conta"
-        value="${selected.replace(/"/g, '&quot;')}"
-        placeholder="Digite ou escolha..."
-        autocomplete="off" />
-    `;
+    return `<input list="contasList" class="conta" value="${selected.replace(/"/g, '&quot;')}" placeholder="Digite ou escolha..." autocomplete="off" />`;
+}
+
+function createCategoriaSelect(selected=''){
+    let opts = categorias.map(c => 
+        `<option value="${c}" ${c===selected?'selected':''}>${c.charAt(0).toUpperCase()+c.slice(1)}</option>`
+    ).join('');
+    return `<select class="categoria">${opts}</select>`;
 }
 
 function addRow(data={}){
     const tbody = document.getElementById('tbody');
     const tr = document.createElement('tr');
+    tr.dataset.categoria = data.categoria || 'pessoal';
 
     tr.innerHTML = `
-        <td>
-            ${createSelect(data.conta || '')}
-        </td>
-        <td>
-            <div class="money">
-                <span>R$</span>
-                <input type="number"
-                step="0.01"
-                class="tenho"
-                value="${data.tenho || ''}"
-                placeholder="0,00">
-            </div>
-        </td>
-        <td>
-            <div class="money">
-                <span>R$</span>
-                <input type="number"
-                step="0.01"
-                class="devido"
-                value="${data.devido || ''}"
-                placeholder="0,00">
-            </div>
-        </td>
-        <td class="total-cell">
-            R$ 0,00
-        </td>
-        <td>
-            <input type="date"
-            class="vencimento"
-            value="${data.vencimento || ''}">
-        </td>
-        <td>
-            <button class="btn-pago ${data.pago ? 'ativo' : ''}"
-            onclick="togglePago(this)">PAGO</button>
-        </td>
-        <td>
-            <button class="remove-btn"
-            onclick="removeRow(this)">
-                ✕
-            </button>
-        </td>
+        <td>${createSelect(data.conta || '')}</td>
+        <td><div class="money"><span>R$</span><input type="number" step="0.01" class="tenho" value="${data.tenho || ''}" placeholder="0,00"></div></td>
+        <td><div class="money"><span>R$</span><input type="number" step="0.01" class="devido" value="${data.devido || ''}" placeholder="0,00"></div></td>
+        <td class="total-cell">R$ 0,00</td>
+        <td><input type="date" class="vencimento" value="${data.vencimento || ''}"></td>
+        <td>${createCategoriaSelect(data.categoria || 'pessoal')}</td>
+        <td><button class="btn-pago ${data.pago ? 'ativo' : ''}" onclick="togglePago(this)">PAGO</button></td>
+        <td><button class="remove-btn" onclick="removeRow(this)">✕</button></td>
     `;
 
     tbody.appendChild(tr);
@@ -491,68 +732,269 @@ function addRow(data={}){
 }
 
 function addListeners(tr){
-    tr.querySelectorAll('input').forEach(input=>{
-        input.addEventListener('input', ()=>{
+    tr.querySelectorAll('input, select').forEach(el => {
+        el.addEventListener('input', () => {
             updateTotals();
             saveData();
+            registrarHistorico(tr);
         });
-        input.addEventListener('change', ()=>{
+        el.addEventListener('change', () => {
             saveData();
             ordenarPorVencimento();
+            aplicarFiltros();
         });
     });
 }
 
 function removeRow(btn){
     if(confirm('Remover esta conta?')){
-        btn.closest('tr').remove();
+        const tr = btn.closest('tr');
+        registrarHistorico(tr, 'Removido');
+        tr.remove();
         updateTotals();
         saveData();
+        notificar('Conta removida com sucesso!', 'warning');
     }
 }
 
-function updateTotals(){
-    let totalTenho = 0;
-    let totalDevido = 0;
+// ==================== HISTÓRICO ====================
+function registrarHistorico(tr, acao='Editado'){
+    const conta = tr.querySelector('.conta')?.value || 'N/A';
+    const tenho = parseFloat(tr.querySelector('.tenho')?.value) || 0;
+    const devido = parseFloat(tr.querySelector('.devido')?.value) || 0;
+    const saldo = tenho - devido;
+    
+    historico.unshift({
+        data: new Date().toISOString(),
+        conta,
+        tenho,
+        devido,
+        saldo,
+        acao
+    });
+    
+    if(historico.length > 100) historico = historico.slice(0, 100);
+    localStorage.setItem('dnHistorico', JSON.stringify(historico));
+}
 
-    document.querySelectorAll('#tbody tr').forEach(tr=>{
-        const tenho = parseFloat(tr.querySelector('.tenho').value) || 0;
-        const devido = parseFloat(tr.querySelector('.devido').value) || 0;
+function mostrarHistorico(){
+    const container = document.getElementById('historicoContainer');
+    if(historico.length === 0){
+        container.innerHTML = '<p style="color:#94a3b8;">Nenhum registro no histórico.</p>';
+    } else {
+        container.innerHTML = historico.map(h => `
+            <div class="historico-item">
+                <span><strong>${h.conta}</strong> ${h.acao}</span>
+                <span>
+                    <span class="historico-data">${new Date(h.data).toLocaleDateString('pt-BR')}</span>
+                    <span class="historico-valor ${h.saldo>=0?'green':'red'}">${formatMoney(h.saldo)}</span>
+                </span>
+            </div>
+        `).join('');
+    }
+    document.getElementById('modalHistorico').classList.add('ativo');
+}
+
+function limparHistorico(){
+    if(confirm('Limpar todo o histórico?')){
+        historico = [];
+        localStorage.setItem('dnHistorico', JSON.stringify(historico));
+        mostrarHistorico();
+        notificar('Histórico limpo!', 'warning');
+    }
+}
+
+// ==================== FILTROS ====================
+function aplicarFiltros(){
+    const busca = document.getElementById('filtroBusca').value.toLowerCase();
+    const categoria = document.getElementById('filtroCategoria').value;
+    const status = document.getElementById('filtroStatus').value;
+    
+    document.querySelectorAll('#tbody tr').forEach(tr => {
+        let show = true;
+        const conta = tr.querySelector('.conta')?.value?.toLowerCase() || '';
+        const cat = tr.dataset.categoria || '';
+        const pago = tr.querySelector('.btn-pago')?.classList.contains('ativo') || false;
+        const vencida = tr.classList.contains('vencida');
+        const proxima = tr.classList.contains('proxima');
+        
+        if(busca && !conta.includes(busca)) show = false;
+        if(categoria && cat !== categoria) show = false;
+        if(status === 'pago' && !pago) show = false;
+        if(status === 'pendente' && pago) show = false;
+        if(status === 'vencido' && !vencida) show = false;
+        if(status === 'proximo' && !proxima) show = false;
+        
+        tr.style.display = show ? '' : 'none';
+    });
+}
+
+function limparFiltros(){
+    document.getElementById('filtroBusca').value = '';
+    document.getElementById('filtroCategoria').value = '';
+    document.getElementById('filtroStatus').value = '';
+    aplicarFiltros();
+}
+
+// ==================== ORDENAÇÃO ====================
+function ordenarPor(campo){
+    const tbody = document.getElementById('tbody');
+    const linhas = [...tbody.querySelectorAll('tr')];
+    
+    if(ordemAtual.campo === campo){
+        ordemAtual.direcao *= -1;
+    } else {
+        ordemAtual.campo = campo;
+        ordemAtual.direcao = 1;
+    }
+    
+    const dir = ordemAtual.direcao;
+    
+    linhas.sort((a,b) => {
+        let va, vb;
+        switch(campo){
+            case 'conta':
+                va = a.querySelector('.conta')?.value || '';
+                vb = b.querySelector('.conta')?.value || '';
+                break;
+            case 'tenho':
+                va = parseFloat(a.querySelector('.tenho')?.value) || 0;
+                vb = parseFloat(b.querySelector('.tenho')?.value) || 0;
+                break;
+            case 'devido':
+                va = parseFloat(a.querySelector('.devido')?.value) || 0;
+                vb = parseFloat(b.querySelector('.devido')?.value) || 0;
+                break;
+            case 'saldo':
+                va = (parseFloat(a.querySelector('.tenho')?.value)||0) - (parseFloat(a.querySelector('.devido')?.value)||0);
+                vb = (parseFloat(b.querySelector('.tenho')?.value)||0) - (parseFloat(b.querySelector('.devido')?.value)||0);
+                break;
+            case 'vencimento':
+                va = a.querySelector('.vencimento')?.value || '9999-12-31';
+                vb = b.querySelector('.vencimento')?.value || '9999-12-31';
+                break;
+            default: return 0;
+        }
+        if(va < vb) return -dir;
+        if(va > vb) return dir;
+        return 0;
+    });
+    
+    linhas.forEach(linha => tbody.appendChild(linha));
+    notificar(`Ordenado por ${campo}`, 'info');
+}
+
+// ==================== VENCIMENTOS ====================
+function ordenarPorVencimento(){
+    const tbody = document.getElementById('tbody');
+    const linhas = [...tbody.querySelectorAll('tr')];
+    
+    linhas.sort((a,b) => {
+        const da = a.querySelector('.vencimento')?.value || '9999-12-31';
+        const db = b.querySelector('.vencimento')?.value || '9999-12-31';
+        return new Date(da) - new Date(db);
+    });
+    
+    linhas.forEach(linha => tbody.appendChild(linha));
+    
+    const hoje = new Date();
+    hoje.setHours(0,0,0,0);
+    
+    linhas.forEach(tr => {
+        tr.classList.remove('vencida','proxima');
+        const data = tr.querySelector('.vencimento')?.value;
+        if(!data) return;
+        const venc = new Date(data);
+        const dias = Math.ceil((venc-hoje)/(1000*60*60*24));
+        if(dias < 0) tr.classList.add('vencida');
+        else if(dias <= 7) tr.classList.add('proxima');
+    });
+}
+
+// ==================== PAGAMENTO ====================
+function togglePago(btn){
+    const tr = btn.closest('tr');
+    if(btn.classList.contains('ativo')){
+        btn.classList.remove('ativo');
+        tr.classList.remove('paga');
+        registrarHistorico(tr, 'Desmarcado Pago');
+        notificar('Pagamento desmarcado', 'warning');
+    } else {
+        const tenhoInput = tr.querySelector('.tenho');
+        const devidoInput = tr.querySelector('.devido');
+        const tenho = parseFloat(tenhoInput.value) || 0;
+        const devido = parseFloat(devidoInput.value) || 0;
         const saldo = tenho - devido;
+        
+        tenhoInput.value = saldo.toFixed(2);
+        devidoInput.value = 0;
+        tr.querySelector('.vencimento').value = '';
+        
+        btn.classList.add('ativo');
+        tr.classList.add('paga');
+        document.getElementById('tbody').appendChild(tr);
+        registrarHistorico(tr, 'Pago');
+        notificar('Conta paga com sucesso! 🎉', 'success');
+    }
+    updateTotals();
+    saveData();
+}
 
+// ==================== TOTAIS ====================
+function updateTotals(){
+    let totalTenho = 0, totalDevido = 0, qtdContas = 0, qtdDividas = 0;
+    let saldos = [];
+    
+    document.querySelectorAll('#tbody tr').forEach(tr => {
+        if(tr.style.display === 'none') return;
+        const tenho = parseFloat(tr.querySelector('.tenho')?.value) || 0;
+        const devido = parseFloat(tr.querySelector('.devido')?.value) || 0;
+        const saldo = tenho - devido;
+        
         totalTenho += tenho;
         totalDevido += devido;
-
-        tr.querySelector('.total-cell').innerHTML = formatMoney(saldo);
+        qtdContas++;
+        if(devido > 0) qtdDividas++;
+        saldos.push(saldo);
         
-        // Adiciona classe de cor ao saldo
         const saldoCell = tr.querySelector('.total-cell');
-        if(saldo >= 0){
-            saldoCell.style.color = '#22c55e';
-        } else {
-            saldoCell.style.color = '#ef4444';
+        if(saldoCell){
+            saldoCell.innerHTML = formatMoney(saldo);
+            saldoCell.style.color = saldo >= 0 ? '#22c55e' : '#ef4444';
         }
     });
-
+    
     const saldoFinal = totalTenho - totalDevido;
-
+    
     document.getElementById('totalTenho').innerHTML = formatMoney(totalTenho);
     document.getElementById('totalDevido').innerHTML = formatMoney(totalDevido);
-
+    document.getElementById('qtdContas').textContent = qtdContas + ' contas';
+    document.getElementById('qtdDividas').textContent = qtdDividas + ' dívidas';
+    
     const saldoEl = document.getElementById('saldoFinal');
     saldoEl.innerHTML = formatMoney(saldoFinal);
     saldoEl.className = 'big ' + (saldoFinal >= 0 ? 'green' : 'red');
+    
+    const media = saldos.length ? saldos.reduce((a,b) => a+b, 0)/saldos.length : 0;
+    document.getElementById('mediaSaldo').textContent = 'Média: ' + formatMoney(media);
+    
+    const maior = saldos.length ? Math.max(...saldos) : 0;
+    const menor = saldos.length ? Math.min(...saldos) : 0;
+    document.getElementById('maiorSaldo').textContent = formatMoney(maior);
+    document.getElementById('menorSaldo').textContent = 'Menor: ' + formatMoney(menor);
 }
 
+// ==================== PERSISTÊNCIA ====================
 function saveData(){
     const rows = [];
-    document.querySelectorAll('#tbody tr').forEach(tr=>{
+    document.querySelectorAll('#tbody tr').forEach(tr => {
         rows.push({
-            conta: tr.querySelector('.conta').value,
-            tenho: tr.querySelector('.tenho').value,
-            devido: tr.querySelector('.devido').value,
-            vencimento: tr.querySelector('.vencimento').value,
-            pago: tr.querySelector('.btn-pago')?.classList.contains('ativo')
+            conta: tr.querySelector('.conta')?.value || '',
+            tenho: tr.querySelector('.tenho')?.value || '',
+            devido: tr.querySelector('.devido')?.value || '',
+            vencimento: tr.querySelector('.vencimento')?.value || '',
+            categoria: tr.dataset.categoria || 'pessoal',
+            pago: tr.querySelector('.btn-pago')?.classList.contains('ativo') || false
         });
     });
     localStorage.setItem('dnContabil', JSON.stringify(rows));
@@ -560,176 +1002,211 @@ function saveData(){
 
 function loadData(){
     const saved = JSON.parse(localStorage.getItem('dnContabil')) || [];
-    
     if(saved.length > 0){
-        saved.forEach(item=>{
-            addRow(item);
+        saved.forEach(item => addRow(item));
+    } else {
+        for(let i=0;i<3;i++) addRow();
+    }
+    ordenarPorVencimento();
+}
+
+// ==================== BACKUP ====================
+function backupDados(){
+    const dados = {
+        contas: JSON.parse(localStorage.getItem('dnContabil')) || [],
+        historico: JSON.parse(localStorage.getItem('dnHistorico')) || []
+    };
+    const texto = btoa(JSON.stringify(dados));
+    document.getElementById('backupText').value = texto;
+    document.getElementById('modalBackup').classList.add('ativo');
+    notificar('Backup gerado! Copie o código.', 'success');
+}
+
+function restaurarBackup(){
+    const texto = document.getElementById('backupText').value.trim();
+    if(!texto){
+        notificar('Cole um código de backup válido.', 'error');
+        return;
+    }
+    try{
+        const dados = JSON.parse(atob(texto));
+        if(dados.contas){
+            localStorage.setItem('dnContabil', JSON.stringify(dados.contas));
+            if(dados.historico) localStorage.setItem('dnHistorico', JSON.stringify(dados.historico));
+            document.getElementById('tbody').innerHTML = '';
+            dados.contas.forEach(item => addRow(item));
+            ordenarPorVencimento();
+            notificar('Backup restaurado com sucesso! ✅', 'success');
+            fecharModal();
+        }
+    } catch(e){
+        notificar('Código de backup inválido.', 'error');
+    }
+}
+
+// ==================== CSV ====================
+function exportarCSV(){
+    let csv = 'Conta,Valor que Tenho,Valor Devido,Saldo,Vencimento,Categoria,Pago\n';
+    document.querySelectorAll('#tbody tr').forEach(tr => {
+        const conta = tr.querySelector('.conta')?.value || '';
+        const tenho = tr.querySelector('.tenho')?.value || '0';
+        const devido = tr.querySelector('.devido')?.value || '0';
+        const saldo = (parseFloat(tenho) - parseFloat(devido)).toFixed(2);
+        const vencimento = tr.querySelector('.vencimento')?.value || '';
+        const categoria = tr.dataset.categoria || 'pessoal';
+        const pago = tr.querySelector('.btn-pago')?.classList.contains('ativo') ? 'Sim' : 'Não';
+        csv += `"${conta}",${tenho},${devido},${saldo},"${vencimento}",${categoria},${pago}\n`;
+    });
+    
+    const blob = new Blob(['\uFEFF' + csv], { type: 'text/csv;charset=utf-8;' });
+    const link = document.createElement('a');
+    link.href = URL.createObjectURL(blob);
+    link.download = 'DN_Contabil_' + new Date().toISOString().slice(0,10) + '.csv';
+    link.click();
+    notificar('CSV exportado com sucesso!', 'success');
+}
+
+function importarCSV(){
+    document.getElementById('modalImportar').classList.add('ativo');
+}
+
+function importarCSVArquivo(){
+    const file = document.getElementById('csvFile').files[0];
+    if(!file){
+        notificar('Selecione um arquivo CSV.', 'error');
+        return;
+    }
+    const reader = new FileReader();
+    reader.onload = function(e){
+        const lines = e.target.result.split('\n').filter(l => l.trim());
+        if(lines.length < 2){
+            notificar('Arquivo vazio ou inválido.', 'error');
+            return;
+        }
+        const headers = lines[0].split(',').map(h => h.replace(/"/g,'').trim().toLowerCase());
+        for(let i=1; i<lines.length; i++){
+            const cols = lines[i].split(',').map(c => c.replace(/"/g,'').trim());
+            const row = {
+                conta: cols[0] || '',
+                tenho: cols[1] || '',
+                devido: cols[2] || '',
+                vencimento: cols[4] || '',
+                categoria: cols[5] || 'pessoal',
+                pago: cols[6] === 'Sim'
+            };
+            addRow(row);
+        }
+        ordenarPorVencimento();
+        notificar(`${lines.length-1} contas importadas!`, 'success');
+        fecharModal();
+    };
+    reader.readAsText(file, 'UTF-8');
+}
+
+// ==================== GRÁFICO ====================
+function mostrarGrafico(){
+    const container = document.getElementById('graficoContainer');
+    const rows = document.querySelectorAll('#tbody tr');
+    if(rows.length === 0){
+        container.innerHTML = '<p style="color:#94a3b8;">Nenhuma conta para exibir.</p>';
+    } else {
+        let html = '<div class="bar-chart">';
+        rows.forEach(tr => {
+            const tenho = parseFloat(tr.querySelector('.tenho')?.value) || 0;
+            const devido = parseFloat(tr.querySelector('.devido')?.value) || 0;
+            const saldo = tenho - devido;
+            const conta = tr.querySelector('.conta')?.value || 'N/A';
+            const maxVal = Math.max(...[...rows].map(r => Math.abs(parseFloat(r.querySelector('.tenho')?.value) || 0)));
+            const height = maxVal > 0 ? Math.abs(saldo)/maxVal * 80 : 0;
+            html += `<div style="flex:1;display:flex;flex-direction:column;align-items:center;">
+                <div class="bar ${saldo<0?'negative':''}" style="height:${Math.max(height,2)}px;"></div>
+                <div class="bar-label">${conta.slice(0,8)}</div>
+                <div class="bar-label" style="font-weight:600;font-size:.65rem;color:${saldo>=0?'#22c55e':'#ef4444'}">${formatMoney(saldo)}</div>
+            </div>`;
         });
-    }else{
-        // Adiciona 3 linhas vazias como exemplo
-        for(let i=0;i<3;i++){
-            addRow();
-        }
+        html += '</div>';
+        container.innerHTML = html;
     }
+    document.getElementById('modalGrafico').classList.add('ativo');
 }
 
-function clearAll(){
-    if(confirm('⚠️ ATENÇÃO: Isso irá apagar TODOS os dados!\n\nDeseja continuar?')){
-        localStorage.removeItem('dnContabil');
-        document.getElementById('tbody').innerHTML = '';
-        for(let i=0;i<3;i++){
-            addRow();
-        }
-        updateTotals();
-        alert('✅ Todos os dados foram limpos!');
-    }
-}
-
+// ==================== COMPARTILHAR ====================
 async function shareData(){
     let texto = '📊 **DN CONTÁBIL** 📊\n\n';
     texto += `📅 ${new Date().toLocaleDateString('pt-BR')}\n\n`;
     texto += '━─━─━─━─━─━─━─━─━\n\n';
-
+    
     let index = 1;
-    document.querySelectorAll('#tbody tr').forEach((tr)=>{
-        const conta = tr.querySelector('.conta').value || '—';
-        const tenho = parseFloat(tr.querySelector('.tenho').value) || 0;
-        const devido = parseFloat(tr.querySelector('.devido').value) || 0;
-        const vencimento = tr.querySelector('.vencimento').value || '—';
+    document.querySelectorAll('#tbody tr').forEach(tr => {
+        const conta = tr.querySelector('.conta')?.value || '—';
+        const tenho = parseFloat(tr.querySelector('.tenho')?.value) || 0;
+        const devido = parseFloat(tr.querySelector('.devido')?.value) || 0;
+        const vencimento = tr.querySelector('.vencimento')?.value || '—';
         const saldo = tenho - devido;
-
-        texto += `${index}. ${conta}\n`;
+        const categoria = tr.dataset.categoria || 'pessoal';
+        const pago = tr.querySelector('.btn-pago')?.classList.contains('ativo') ? '✅' : '❌';
+        
+        texto += `${index}. ${conta} (${categoria}) ${pago}\n`;
         texto += `   💵 Tenho: ${formatMoney(tenho)}\n`;
         texto += `   📉 Devido: ${formatMoney(devido)}\n`;
         texto += `   📊 Saldo: ${formatMoney(saldo)}\n`;
         texto += `   📅 Vencimento: ${vencimento}\n\n`;
         index++;
     });
-
+    
     texto += '━─━─━─━─━─━─━─━─━\n\n';
     texto += `💵 TOTAL EM CONTAS: ${document.getElementById('totalTenho').innerText}\n`;
     texto += `📉 TOTAL DÍVIDAS: ${document.getElementById('totalDevido').innerText}\n`;
     texto += `📊 SALDO GERAL: ${document.getElementById('saldoFinal').innerText}\n\n`;
-    texto += '💾 DN Contábil - Controle Financeiro';
-
+    texto += '💾 DN Contábil - Controle Financeiro Inteligente';
+    
     if(navigator.share){
         try {
-            await navigator.share({
-                title:'DN Contábil - Relatório Financeiro',
-                text:texto
-            });
+            await navigator.share({ title:'DN Contábil - Relatório Financeiro', text:texto });
         } catch(err) {
-            if(err.name !== 'AbortError'){
-                copyToClipboard(texto);
-            }
+            if(err.name !== 'AbortError') copyToClipboard(texto);
         }
-    }else{
+    } else {
         copyToClipboard(texto);
     }
 }
 
 function copyToClipboard(text){
     navigator.clipboard.writeText(text).then(() => {
-        alert('📋 Relatório copiado para a área de transferência!');
+        notificar('📋 Relatório copiado!', 'success');
     }).catch(() => {
-        alert('❌ Não foi possível copiar o relatório.');
+        notificar('❌ Erro ao copiar.', 'error');
     });
 }
 
-
-function ordenarPorVencimento(){
-
-    const tbody = document.getElementById('tbody');
-    const linhas = [...tbody.querySelectorAll('tr')];
-
-    linhas.sort((a,b)=>{
-
-        const da = a.querySelector('.vencimento').value || '9999-12-31';
-        const db = b.querySelector('.vencimento').value || '9999-12-31';
-
-        return new Date(da) - new Date(db);
-    });
-
-    linhas.forEach(linha=>tbody.appendChild(linha));
-
-    const hoje = new Date();
-    hoje.setHours(0,0,0,0);
-
-    linhas.forEach(tr=>{
-
-        tr.classList.remove('vencida','proxima');
-
-        const data = tr.querySelector('.vencimento').value;
-
-        if(!data) return;
-
-        const venc = new Date(data);
-        const dias = Math.ceil((venc-hoje)/(1000*60*60*24));
-
-        if(dias < 0){
-            tr.classList.add('vencida');
-        }
-        else if(dias <= 7){
-            tr.classList.add('proxima');
-        }
-    });
-}
-
-
-
-function togglePago(btn){
-    const tr = btn.closest('tr');
-
-    if(btn.classList.contains('ativo')){
-        btn.classList.remove('ativo');
-        tr.classList.remove('paga');
-    }else{
-        const tenhoInput = tr.querySelector('.tenho');
-        const devidoInput = tr.querySelector('.devido');
-
-        const tenho = parseFloat(tenhoInput.value) || 0;
-        const devido = parseFloat(devidoInput.value) || 0;
-        const saldo = tenho - devido;
-
-        tenhoInput.value = saldo.toFixed(2);
-        devidoInput.value = 0;
-        tr.querySelector('.vencimento').value = '';
-
-        btn.classList.add('ativo');
-        tr.classList.add('paga');
-
-        document.getElementById('tbody').appendChild(tr);
+// ==================== LIMPAR ====================
+function clearAll(){
+    if(confirm('⚠️ ATENÇÃO: Isso irá apagar TODOS os dados!\n\nDeseja continuar?')){
+        localStorage.removeItem('dnContabil');
+        localStorage.removeItem('dnHistorico');
+        document.getElementById('tbody').innerHTML = '';
+        for(let i=0;i<3;i++) addRow();
+        updateTotals();
+        notificar('✅ Todos os dados foram limpos!', 'warning');
     }
-
-    updateTotals();
-    saveData();
 }
 
-
-// Inicialização
+// ==================== INICIALIZAÇÃO ====================
 getDate();
 loadData();
-ordenarPorVencimento();
+updateTotals();
 
-// Atualiza a data a cada minuto (opcional)
 setInterval(getDate, 60000);
+
+// Fechar modais com ESC
+document.addEventListener('keydown', e => {
+    if(e.key === 'Escape') fecharModal();
+});
 
 </script>
 
 <datalist id="contasList">
-    <option value="Bradesco PJ">
-    <option value="Bradesco Físico">
-    <option value="Nubank PJ">
-    <option value="Nubank Físico">
-    <option value="Mercado Pago">
-    <option value="PagSeguro">
-    <option value="Itaú">
-    <option value="Santander">
-    <option value="Banco do Brasil">
-    <option value="Caixa Econômica">
-    <option value="Dinheiro Físico">
-    <option value="PicPay">
-    <option value="99Pay">
+    ${contasPadrao.map(c => `<option value="${c}">`).join('')}
 </datalist>
 
 </body>
